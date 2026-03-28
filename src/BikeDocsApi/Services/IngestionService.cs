@@ -151,8 +151,7 @@ public class IngestionService
 
         foreach (var paragraph in result.Paragraphs)
         {
-            var region = paragraph.BoundingRegions.FirstOrDefault();
-            int? pageNumber = region.PageNumber > 0 ? region.PageNumber : null;
+            int? pageNumber = paragraph.BoundingRegions.Count > 0 ? paragraph.BoundingRegions[0].PageNumber : null;
 
             // If adding this paragraph exceeds the chunk limit, save the current chunk
             if (currentChunk.Length + paragraph.Content.Length > MaxChunkLength && currentChunk.Length > 0)
@@ -182,8 +181,7 @@ public class IngestionService
         foreach (var table in result.Tables)
         {
             var tableContent = new StringBuilder();
-            var tableRegion = table.BoundingRegions.FirstOrDefault();
-            int? pageNumber = tableRegion.PageNumber > 0 ? tableRegion.PageNumber : null;
+            int? pageNumber = table.BoundingRegions.Count > 0 ? table.BoundingRegions[0].PageNumber : null;
 
             for (int row = 0; row < table.RowCount; row++)
             {
